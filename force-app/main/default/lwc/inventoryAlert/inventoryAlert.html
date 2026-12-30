@@ -1,0 +1,24 @@
+<template>
+    <div class="rows">
+        <template for:each={rows} for:item="row">
+            <div
+                class={row.cssClass}
+                key={row.name}
+                data-name={row.name}
+                data-qty={row.quantity}
+            >
+                <span class="name">{row.name}</span>
+                <span class="threshold">reorder at {row.threshold}</span>
+                <input
+                    class="qty"
+                    type="number"
+                    data-name={row.name}
+                    value={row.quantity}
+                    oninput={handleQuantity}
+                />
+            </div>
+        </template>
+    </div>
+    <p class="alert">{alertLabel}</p>
+    <button class="restock" onclick={handleRestock}>Restock low items</button>
+</template>
