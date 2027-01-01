@@ -17,10 +17,14 @@ public with sharing class timeAgoLabel {
             return gap + ' days ago';
         } else if (gap >= 7 && gap <= 29) {
             Integer weeks = gap / 7;
-            return weeks + ' weeks ago';
+            return weeks == 1 ? '1 week ago' : weeks + ' weeks ago';
         } else {
             Integer months = gap / 30;
-            return months + ' months ago';
+            if (months == 1) {
+                return '1 month ago';
+            } else {
+                return months + ' months ago';
+            }
         }
     }
 }
